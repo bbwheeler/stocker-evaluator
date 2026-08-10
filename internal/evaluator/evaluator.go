@@ -27,13 +27,13 @@ type Store interface {
 }
 
 type Evaluator struct {
-	cfg       *config.Config
-	repo      Store
-	finCli    *finance.Client
-	sentEv    *sentiment.Evaluator
-	leadEv    *leadership.Evaluator
+	cfg        *config.Config
+	repo       Store
+	finCli     *finance.Client
+	sentEv     *sentiment.Evaluator
+	leadEv     *leadership.Evaluator
 	typeSentEv *typesentiment.Evaluator
-	log       *slog.Logger
+	log        *slog.Logger
 }
 
 func New(cfg *config.Config, repo Store, finCli *finance.Client, sentEv *sentiment.Evaluator, leadEv *leadership.Evaluator, typeSentEv *typesentiment.Evaluator, log *slog.Logger) *Evaluator {

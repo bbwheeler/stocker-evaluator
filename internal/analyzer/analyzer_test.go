@@ -76,17 +76,17 @@ func newMockFinanceAndProfileServers(t *testing.T) (*httptest.Server, *httptest.
 
 	financeServer := mockYahooTimeserver(func(symbol string) map[string][]tsEntry {
 		return map[string][]tsEntry{
-			"annualTotalRevenue":    {tsEntryVal("2024-12-31", 1e9), tsEntryVal("2023-12-31", 800e6)},
-			"annualGrossProfit":     {tsEntryVal("2024-12-31", 400e6), tsEntryVal("2023-12-31", 300e6)},
-			"annualOperatingIncome": {tsEntryVal("2024-12-31", 200e6)},
-			"annualNetIncome":       {tsEntryVal("2024-12-31", 100e6), tsEntryVal("2023-12-31", 80e6)},
-			"annualTotalAssets":     {tsEntryVal("2024-12-31", 2e9), tsEntryVal("2023-12-31", 1.8e9)},
-			"annualCurrentAssets":   {tsEntryVal("2024-12-31", 1e9), tsEntryVal("2023-12-31", 900e6)},
+			"annualTotalRevenue":       {tsEntryVal("2024-12-31", 1e9), tsEntryVal("2023-12-31", 800e6)},
+			"annualGrossProfit":        {tsEntryVal("2024-12-31", 400e6), tsEntryVal("2023-12-31", 300e6)},
+			"annualOperatingIncome":    {tsEntryVal("2024-12-31", 200e6)},
+			"annualNetIncome":          {tsEntryVal("2024-12-31", 100e6), tsEntryVal("2023-12-31", 80e6)},
+			"annualTotalAssets":        {tsEntryVal("2024-12-31", 2e9), tsEntryVal("2023-12-31", 1.8e9)},
+			"annualCurrentAssets":      {tsEntryVal("2024-12-31", 1e9), tsEntryVal("2023-12-31", 900e6)},
 			"annualCurrentLiabilities": {tsEntryVal("2024-12-31", 500e6), tsEntryVal("2023-12-31", 550e6)},
 			"annualStockholdersEquity": {tsEntryVal("2024-12-31", 1.5e9), tsEntryVal("2023-12-31", 1.2e9)},
-			"annualCommonStock":     {tsEntryVal("2024-12-31", 10e6), tsEntryVal("2023-12-31", 10e6)},
-			"annualTotalDebt":       {tsEntryVal("2024-12-31", 200e6)},
-			"annualLongTermDebt":    {tsEntryVal("2024-12-31", 100e6), tsEntryVal("2023-12-31", 200e6)},
+			"annualCommonStock":        {tsEntryVal("2024-12-31", 10e6), tsEntryVal("2023-12-31", 10e6)},
+			"annualTotalDebt":          {tsEntryVal("2024-12-31", 200e6)},
+			"annualLongTermDebt":       {tsEntryVal("2024-12-31", 100e6), tsEntryVal("2023-12-31", 200e6)},
 		}
 	})
 
@@ -148,10 +148,10 @@ func TestAnalyze_TypeSentimentReturnsScore(t *testing.T) {
 				"result": []map[string]any{
 					{
 						"assetProfile": map[string]any{
-							"companyName":    "Tech Corp",
-							"sector":         "Technology",
-							"industry":       "Software",
-							"description":    "A tech company",
+							"companyName":       "Tech Corp",
+							"sector":            "Technology",
+							"industry":          "Software",
+							"description":       "A tech company",
 							"fullTimeEmployees": 1000,
 						},
 					},

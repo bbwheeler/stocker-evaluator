@@ -30,12 +30,12 @@ type Store interface {
 
 type Server struct {
 	stockerv1.UnimplementedEvaluatorServiceServer
-	repo      Store
-	finCli    *finance.Client
-	sentEv    *sentiment.Evaluator
-	leadEv    *leadership.Evaluator
+	repo       Store
+	finCli     *finance.Client
+	sentEv     *sentiment.Evaluator
+	leadEv     *leadership.Evaluator
 	typeSentEv *typesentiment.Evaluator
-	log       *slog.Logger
+	log        *slog.Logger
 }
 
 func New(repo Store, finCli *finance.Client, sentEv *sentiment.Evaluator, leadEv *leadership.Evaluator, typeSentEv *typesentiment.Evaluator, log *slog.Logger) *Server {
@@ -126,10 +126,10 @@ func (s *Server) EvaluateNow(ctx context.Context, req *stockerv1.EvaluateNowRequ
 func toProto(s *db.ScoreSet) *stockerv1.ScoreSet {
 	return &stockerv1.ScoreSet{
 		Symbol:        s.Symbol,
-		Financials:   s.Financials,
-		Sentiment:    s.Sentiment,
-		Leadership:   s.Leadership,
+		Financials:    s.Financials,
+		Sentiment:     s.Sentiment,
+		Leadership:    s.Leadership,
 		TypeSentiment: s.TypeSentiment,
-		EvaluatedAt:  timestamppb.New(s.EvaluatedAt),
+		EvaluatedAt:   timestamppb.New(s.EvaluatedAt),
 	}
 }
