@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/example/tsx-evaluator/internal/yahoo"
+	"github.com/example/stocker-evaluator/internal/yahoo"
 )
 
 type ProfileClient struct {
@@ -83,15 +83,15 @@ func (c *ProfileClient) GetProfile(ctx context.Context, symbol string) (*Company
 	stats := profile.DefaultKeyStatistics
 
 	return &CompanyProfile{
-		Symbol:         symbol,
-		CompanyName:    asset.CompanyName,
-		Sector:         asset.Sector,
-		Industry:       asset.Industry,
-		Description:    asset.Description,
-		Employees:      asset.FullTimeEmployees,
-		MarketCap:      summary.MarketCap.Raw,
-		Price:          summary.CurrentPrice.Raw,
-		Beta:           stats.Beta.Raw,
+		Symbol:      symbol,
+		CompanyName: asset.CompanyName,
+		Sector:      asset.Sector,
+		Industry:    asset.Industry,
+		Description: asset.Description,
+		Employees:   asset.FullTimeEmployees,
+		MarketCap:   summary.MarketCap.Raw,
+		Price:       summary.CurrentPrice.Raw,
+		Beta:        stats.Beta.Raw,
 	}, nil
 }
 
