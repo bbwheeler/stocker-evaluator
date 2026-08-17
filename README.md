@@ -1,128 +1,19 @@
-# TSX Evaluator
+# Stocker Evaluator
 
-A Go microservice that evaluates TSX-listed stocks across four dimensions—financial health, sentiment, leadership quality, and sector outlook—using the Piotroski F-Score, LLM-powered news analysis, and executive tenure metrics. Results are exposed via gRPC.
+A Go microservice that evaluates stocks across many dimensions including financial health, sentiment, leadership quality, and sector outlook—using the Piotroski F-Score, LLM-powered news analysis, and executive tenure metrics. Results are sent via a kafka topic
 
 ## Prerequisites
 
 - Go 1.25+
-- PostgreSQL 16+
-- [buf](https://buf.build) (for protobuf generation)
-- Docker & Docker Compose (optional, for containerized setup)
+- Podman 4.4+
 - A [Financial Modeling Prep](https://financialmodelingprep.com) API key
 - [Ollama](https://ollama.ai) with a pulled model (e.g., `ollama pull llama3`)
 
-## Quick Start
+## Kafka Topics
 
-### Docker Compose (recommended)
+This service subscribes to a kafka topic to receive the stocks to evaluate.
 
-```bash
-cp .env.example .env
-# Edit .env and set FMP_API_KEY
-
-docker compose up --build
-```
-
-This starts the evaluator, tsx-tracker, and PostgreSQL.
-
-### Local Development
-
-1. Start PostgreSQL and create the database:
-
-```bash
-createdb tsx_evaluator
-```
-
-2. Set environment variables (see [Configuration](#configuration)) or copy the example:
-
-```bash
-cp .env.example .env
-# Edit .env
-source .env
-```
-
-3. Generate protobuf code and run:
-
-```bash
-make run
-```
-
-## Build
-
-```bash
-make build
-# Binary: bin/tsx-evaluator
-```
-
-## Configuration
-
-| Variable | Default | Description |
-|---|---|---|
-| `GRPC_PORT` | `50052` | gRPC server port |
-| `DB_HOST` | `localhost` | PostgreSQL host |
-| `DB_PORT` | `5432` | PostgreSQL port |
-| `DB_USER` | `postgres` | PostgreSQL user |
-| `DB_PASSWORD` | `postgres` | PostgreSQL password |
-| `DB_NAME` | `tsx_evaluator` | PostgreSQL database |
-| `DB_SSLMODE` | `disable` | PostgreSQL SSL mode |
-| `TRACKER_ADDR` | `localhost:50051` | tsx-tracker gRPC address |
-| `EVAL_INTERVAL` | `5m` | Time between evaluation cycles |
-| `EVAL_BATCH_SIZE` | `1` | Stocks evaluated per cycle |
-| `FMP_API_KEY` | | FMP API key (required) |
-| `FMP_BASE_URL` | `https://financialmodelingprep.com` | FMP API base URL |
-| `LLM_BASE_URL` | `http://localhost:11434` | Ollama API endpoint |
-| `LLM_MODEL` | `llama3` | LLM model for sentiment analysis |
-| `LLM_TIMEOUT` | `60s` | Timeout for LLM requests |
-
-## gRPC API
-
-The service exposes three RPCs on the port specified by `GRPC_PORT`.
-
-### GetScores
-
-Returns evaluation scores for a single symbol.
-
-```protobuf
-rpc GetScores(GetScoresRequest) returns (GetScoresResponse);
-
-message GetScoresRequest {
-  string symbol = 1;
-}
-
-message GetScoresResponse {
-  ScoreSet scores = 1;
-}
-```
-
-### ListScoredStocks
-
-Lists all evaluated stocks with sorting and pagination. Sort by a single metric or a weighted composite.
-
-```protobuf
-rpc ListScoredStocks(ListScoredStocksRequest) returns (ListScoredStocksResponse);
-
-message ListScoredStocksRequest {
-  oneof sort_by {
-    ScoreMetric metric = 1;
-    ScoreWeights weights = 2;
-  }
-  int32 page_size = 3;
-  string page_token = 4;
-  bool descending = 5;
-}
-```
-
-### EvaluateNow
-
-Triggers an immediate evaluation (placeholder implementation).
-
-```protobuf
-rpc EvaluateNow(EvaluateNowRequest) returns (EvaluateNowResponse);
-
-message EvaluateNowRequest {}
-message EvaluateNowResponse {
-  ScoreSet scores = 1;
-}
-```
+This service produces messages to a separate topic to send the evaluated scores.
 
 ## Scoring
 

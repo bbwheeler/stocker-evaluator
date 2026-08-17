@@ -36,11 +36,7 @@ type UpdateReq struct {
 
 type Server struct {
 	stockerv1.UnimplementedEvaluatorServiceServer
-<<<<<<< HEAD
 	store      Store
-=======
-	repo       Store
->>>>>>> main
 	finCli     *finance.Client
 	sentEv     *sentiment.Evaluator
 	leadEv     *leadership.Evaluator
