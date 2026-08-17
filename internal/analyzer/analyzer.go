@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"strings"
 
-	"github.com/example/stocker-evaluator/internal/db"
 	"github.com/example/stocker-evaluator/internal/finance"
 	"github.com/example/stocker-evaluator/internal/leadership"
+	"github.com/example/stocker-evaluator/internal/scores"
 	"github.com/example/stocker-evaluator/internal/sentiment"
 	"github.com/example/stocker-evaluator/internal/typesentiment"
 )
@@ -18,7 +18,7 @@ import (
 //   - Sentiment: LLM-analyzed sentiment from news and social media
 //   - Leadership: Executive tenure and stability score
 //   - TypeSentiment: Sector/industry outlook sentiment score
-func Analyze(ctx context.Context, financeClient *finance.Client, sentimentEv *sentiment.Evaluator, leadershipEv *leadership.Evaluator, typeSentEv *typesentiment.Evaluator, symbol string, log *slog.Logger) *db.ScoreSet {
+func Analyze(ctx context.Context, financeClient *finance.Client, sentimentEv *sentiment.Evaluator, leadershipEv *leadership.Evaluator, typeSentEv *typesentiment.Evaluator, symbol string, log *slog.Logger) scores.ScoreSet {
 	yahoo := toYahooSymbol(symbol)
 
 	finEv := finance.NewEvaluator(financeClient, log)
@@ -27,7 +27,7 @@ func Analyze(ctx context.Context, financeClient *finance.Client, sentimentEv *se
 	leadershipScore := leadershipEv.Evaluate(ctx, yahoo)
 	typeSentimentScore := typeSentEv.Evaluate(ctx, yahoo)
 
-	return &db.ScoreSet{
+	return scores.ScoreSet{
 		Symbol:        symbol,
 		Financials:    financialScore,
 		Sentiment:     sentimentScore,
