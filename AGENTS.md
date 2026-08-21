@@ -5,16 +5,6 @@
 - **Default env loading:** `.env.example` is not auto-loaded by Go. Export variables or use `golang-dotenv` if configured. Key required variable: `FMP_API_KEY`. Without it, financial data fetching silently fails.
 - **LLM dependency:** Ollama serves on default port 11434. Set `LLM_BASE_URL` and verify the model (default `ornith:35b`) is pulled locally before running. Long timeouts (`LLM_TIMEOUT=30m` in `.env.example`) may be needed — confirm actual requirement.
 
-## Version Control
-
-## Submitting Changes
-
-All changes, edits, documents, and artifacts must be pushed to the repository when complete. To do so, these steps must be followed:
-1. Commit the code into a branch using git
-2. Push the code to remote origin (git.wheeli.ca)
-3. Open a pull request for the changes you just pushed
-4. Add me (username: brian) as a reviewer on the merge request
-
 ## Tools
 
 The Forgeji MCP (command: forgejo_mcp) can be used to execute tasks on git.wheeli.ca such as putting up a PR or MR.
