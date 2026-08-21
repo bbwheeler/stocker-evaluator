@@ -65,9 +65,7 @@ The `type_sentiment` score is computed by:
 │   ├── leadership/      Executive tenure/stability scoring via FMP
 │   ├── sentiment/       News aggregation + LLM sentiment analysis
 │   └── typesentiment/   Sector/industry outlook scoring via FMP + LLM
-├── proto/               Protobuf definitions
 ├── gen/                 Generated protobuf/gRPC code
-├── docker-compose.yml   Container orchestration
 └── Makefile             Build and development commands
 ```
 
@@ -89,10 +87,6 @@ The sentiment scoring system uses free data sources and a local LLM:
 
 | Target | Description |
 |---|---|
-| `make proto` | Generate protobuf code with buf |
-| `make proto-protoc` | Generate protobuf code with protoc |
 | `make tidy` | Run `go mod tidy` |
-| `make build` | Build binary to `bin/tsx-evaluator` |
+| `make build` | Build binary to `bin/stocker-evaluator` |
 | `make run` | Build and run the server |
-| `make docker-up` | Start all services with Docker Compose |
-| `make docker-down` | Stop and remove all services |
